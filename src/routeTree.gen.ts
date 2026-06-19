@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as FundersRouteImport } from './routes/funders'
 import { Route as FoundersRouteImport } from './routes/founders'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -29,6 +30,11 @@ const FoundersRoute = FoundersRouteImport.update({
   path: '/founders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -37,12 +43,14 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/founders': typeof FoundersRoute
   '/funders': typeof FundersRoute
   '/how-it-works': typeof HowItWorksRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/founders': typeof FoundersRoute
   '/funders': typeof FundersRoute
   '/how-it-works': typeof HowItWorksRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/founders': typeof FoundersRoute
   '/funders': typeof FundersRoute
   '/how-it-works': typeof HowItWorksRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/founders' | '/funders' | '/how-it-works'
+  fullPaths: '/' | '/about' | '/founders' | '/funders' | '/how-it-works'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/founders' | '/funders' | '/how-it-works'
-  id: '__root__' | '/' | '/founders' | '/funders' | '/how-it-works'
+  to: '/' | '/about' | '/founders' | '/funders' | '/how-it-works'
+  id: '__root__' | '/' | '/about' | '/founders' | '/funders' | '/how-it-works'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   FoundersRoute: typeof FoundersRoute
   FundersRoute: typeof FundersRoute
   HowItWorksRoute: typeof HowItWorksRoute
@@ -92,6 +102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FoundersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   FoundersRoute: FoundersRoute,
   FundersRoute: FundersRoute,
   HowItWorksRoute: HowItWorksRoute,
