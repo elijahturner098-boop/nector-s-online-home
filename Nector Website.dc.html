@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600&family=Hanken+Grotesk:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#062B46;}
+  ::selection{background:#C2761A;color:#fff;}
+  a{color:inherit;}
+  @keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .ph{background:repeating-linear-gradient(135deg,#0c3957,#0c3957 11px,#0a3250 11px,#0a3250 22px);border:1px solid rgba(194,118,26,.4);display:flex;align-items:center;justify-content:center;}
+  .phc{background:repeating-linear-gradient(135deg,#eadfc6,#eadfc6 11px,#e3d5b6 11px,#e3d5b6 22px);border:1px solid rgba(194,118,26,.4);display:flex;align-items:center;justify-content:center;}
+  .nec-fld{background:#fff;border:1px solid #d8cba8;border-radius:2px;padding:11px 13px;font-family:'Newsreader',serif;font-size:16px;color:#1A1A1A;outline:none;width:100%;}
+  .nec-fld:focus{border-color:#C2761A;}
+</style>
+</helmet>
+
+<div style="font-family:'Newsreader',Georgia,serif;color:#F5EFE0;background:#062B46;">
+
+  <!-- ===== NAV ===== -->
+  <div style="position:sticky;top:0;z-index:60;background:rgba(6,43,70,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(194,118,26,.4);">
+    <div style="max-width:1200px;margin:0 auto;padding:13px 36px;display:flex;align-items:center;justify-content:space-between;">
+      <a href="#/" onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+        <svg viewBox="0 0 120 120" width="28" height="28"><rect x="14" y="14" width="20" height="92" fill="#F5EFE0"/><rect x="86" y="14" width="20" height="92" fill="#F5EFE0"/><polygon points="14,14 34,14 106,106 86,106" fill="url(#navH)"/><polygon points="58,46 66,46 66,74 58,74" fill="#062B46"/><defs><linearGradient id="navH" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#6e2f06"/><stop offset="0.5" stop-color="#f6bb4f"/><stop offset="1" stop-color="#5e2705"/></linearGradient></defs></svg>
+        <span style="font-family:'Playfair Display',serif;font-weight:800;font-size:21px;color:#F5EFE0;">Nector</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:26px;font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6"><a href="{{ n.href }}" onClick="{{ n.go }}" style="text-decoration:none;color:{{ n.color }};border-bottom:1px solid {{ n.underline }};padding-bottom:3px;">{{ n.label }}</a></sc-for>
+        <a href="Nector Evidence Studio.dc.html" style="background:linear-gradient(135deg,#C2761A,#EFB257);color:#1A1A1A;padding:9px 16px;border-radius:2px;text-decoration:none;letter-spacing:.08em;">Open the Studio</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HOME ============ -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <div style="background:radial-gradient(130% 100% at 50% 0%,#0b3a5c,#062B46 55%,#04223a);padding:84px 36px 70px;">
+      <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center;">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:11px;margin-bottom:26px;"><span style="height:1px;width:38px;background:#C2761A;"></span><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.28em;color:#EFB257;text-transform:uppercase;">Impact Valuation Intelligence</span></div>
+          <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:62px;line-height:1.03;margin:0 0 22px;color:#F5EFE0;letter-spacing:-.01em;">Raw program data in.<br><span style="font-style:italic;font-weight:600;color:#EFB257;">Investor-ready</span> attribution out.</h1>
+          <p style="font-family:'Newsreader',serif;font-size:20px;line-height:1.55;color:#cdd8e0;margin:0 0 32px;max-width:520px;">Nector turns raw program data into the impact evidence your funders already speak. Attribution is <em>derived</em> by the formula — never a number you guessed and typed in.</p>
+          <div style="display:flex;gap:14px;">
+            <a href="Nector Evidence Studio.dc.html" style="background:linear-gradient(135deg,#C2761A,#EFB257);color:#1A1A1A;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:14px 26px;border-radius:2px;text-decoration:none;">Open the Studio →</a>
+            <a href="#/how-it-works" onClick="{{ goHow }}" style="border:1px solid rgba(239,178,87,.5);color:#EFB257;font-family:'Hanken Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:14px 26px;border-radius:2px;text-decoration:none;">How it works</a>
+          </div>
+        </div>
+        <div class="ph" style="aspect-ratio:4/5;border-radius:3px;flex-direction:column;gap:8px;padding:20px;">
+          <span style="font-family:'Hanken Grotesk',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9a6a1e;background:#062B46;padding:6px 12px;border-radius:2px;">hero — whiskey on velvet</span>
+          <span style="font-family:'Newsreader',serif;font-style:italic;font-size:12px;color:#6f879a;">[ drop in art ]</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#04223a;border-top:1px solid rgba(194,118,26,.4);border-bottom:1px solid rgba(194,118,26,.4);overflow:hidden;padding:11px 0;">
+      <div style="display:flex;width:max-content;animation:tickerScroll 42s linear infinite;font-family:'Hanken Grotesk',sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#EFB257;">
+        <span style="display:flex;gap:46px;padding-right:46px;"><span>Attribution Derived, Not Assumed</span><span>·</span><span>The founder stops being the translator</span><span>·</span><span>Impact ＋ Savings ÷ Cost of Inaction</span><span>·</span><span>Evidence-Weighted</span><span>·</span></span>
+        <span style="display:flex;gap:46px;padding-right:46px;" aria-hidden="true"><span>Attribution Derived, Not Assumed</span><span>·</span><span>The founder stops being the translator</span><span>·</span><span>Impact ＋ Savings ÷ Cost of Inaction</span><span>·</span><span>Evidence-Weighted</span><span>·</span></span>
+      </div>
+    </div>
+
+    <div style="background:#F5EFE0;color:#1A1A1A;padding:80px 36px;">
+      <div style="max-width:820px;margin:0 auto;text-align:center;">
+        <span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.28em;color:#C2761A;text-transform:uppercase;">Burden transfer</span>
+        <h2 style="font-family:'Playfair Display',serif;font-weight:800;font-size:44px;line-height:1.08;margin:14px 0 18px;">The founder stops being the translator.<br>The platform becomes the translator.</h2>
+        <p style="font-family:'Newsreader',serif;font-size:19px;line-height:1.6;color:#5a5048;margin:0;">Small teams spend their scarcest hours turning program reality into grant reports, impact metrics, investor dashboards, and compliance outputs. Nector absorbs the raw data and produces the indicators philanthropy, private capital, and government actually ask for.</p>
+      </div>
+    </div>
+
+    <div style="background:#062B46;padding:78px 36px;">
+      <div style="max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center;">
+        <div>
+          <span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.28em;color:#EFB257;text-transform:uppercase;">The formula</span>
+          <h2 style="font-family:'Playfair Display',serif;font-weight:700;font-size:40px;line-height:1.1;margin:14px 0 16px;color:#F5EFE0;">Attribution, derived.</h2>
+          <p style="font-family:'Newsreader',serif;font-size:18px;line-height:1.55;color:#9fb2c0;margin:0 0 22px;">Every other tool asks you to decide the attribution percentage. Nector computes it from the ratio of evidenced value to the cost of inaction, discounted by the strength of the evidence.</p>
+          <a href="#/how-it-works" onClick="{{ goHow }}" style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#EFB257;text-decoration:none;border-bottom:1px solid #C2761A;padding-bottom:3px;">See the method →</a>
+        </div>
+        <div style="background:linear-gradient(165deg,#0d3552,#06243c);border:1px solid rgba(194,118,26,.5);border-radius:3px;padding:44px;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;font-family:'Playfair Display',serif;color:#F5EFE0;">
+          <span style="font-size:28px;font-style:italic;color:#EFB257;">Attribution&nbsp;%</span><span style="font-size:34px;">=</span>
+          <span style="display:inline-flex;flex-direction:column;align-items:center;"><span style="font-size:22px;font-style:italic;color:#9fb2c0;padding-bottom:7px;border-bottom:2px solid #9fb2c0;">1</span><span style="font-size:26px;font-style:italic;color:#EFB257;padding-top:7px;">y</span></span>
+          <span style="font-size:30px;color:#9fb2c0;">×</span>
+          <span style="display:inline-flex;flex-direction:column;align-items:center;"><span style="font-size:30px;padding:0 16px 9px;border-bottom:2px solid #EFB257;">A&nbsp;+&nbsp;B</span><span style="font-size:30px;padding-top:9px;">C</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#F5EFE0;color:#1A1A1A;padding:78px 36px;">
+      <div style="max-width:1180px;margin:0 auto;">
+        <div style="text-align:center;margin-bottom:44px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.28em;color:#C2761A;text-transform:uppercase;">One engine · three audiences</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;">
+          <div style="background:#062B46;border-radius:3px;padding:30px 26px;color:#F5EFE0;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#EFB257;">Philanthropy</span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:21px;margin:9px 0 12px;">The program officer</h3><p style="font-family:'Newsreader',serif;font-size:15px;line-height:1.5;color:#9fb2c0;margin:0;">Cost per outcome, SROI, counterfactual attribution, evidence grade.</p></div>
+          <div style="background:#062B46;border-radius:3px;padding:30px 26px;color:#F5EFE0;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#EFB257;">Private Capital</span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:21px;margin:9px 0 12px;">The impact investor</h3><p style="font-family:'Newsreader',serif;font-size:15px;line-height:1.5;color:#9fb2c0;margin:0;">Impact multiple, risk-adjusted attribution, downside, 95% CI.</p></div>
+          <div style="background:#062B46;border-radius:3px;padding:30px 26px;color:#F5EFE0;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#EFB257;">Government</span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:21px;margin:9px 0 12px;">The contract manager</h3><p style="font-family:'Newsreader',serif;font-size:15px;line-height:1.5;color:#9fb2c0;margin:0;">Avoided expenditure, per-capita savings, compliance, audit trail.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <sc-if value="{{ isHow }}" hint-placeholder-val="{{ false }}">
+  <div style="background:#062B46;padding:74px 36px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:8px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.28em;color:#EFB257;text-transform:uppercase;">How it works</span></div>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:52px;text-align:center;color:#F5EFE0;margin:0 0 14px;">Five stages, messy to investor-ready.</h1>
+      <p style="font-family:'Newsreader',serif;font-size:19px;text-align:center;color:#9fb2c0;max-width:640px;margin:0 auto 52px;">Program reality on one end, the polished language of capital on the other.</p>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:60px;">
+        <div style="background:#F5EFE0;color:#1A1A1A;border-radius:2px;padding:20px 18px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;color:#C2761A;">01 · INTAKE</span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;margin:8px 0 6px;">Raw data</h3><p style="font-family:'Newsreader',serif;font-size:13.5px;line-height:1.45;color:#5a5048;margin:0;">Participants, geography, duration, spend.</p></div>
+        <div style="background:#F5EFE0;color:#1A1A1A;border-radius:2px;padding:20px 18px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;color:#C2761A;">02 · COMPOSITES</span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;margin:8px 0 6px;">Studies applied</h3><p style="font-family:'Newsreader',serif;font-size:13.5px;line-height:1.45;color:#5a5048;margin:0;">Peer-reviewed formulas, quality-weighted.</p></div>
+        <div style="background:linear-gradient(170deg,#0d3552,#082c47);border:1px solid rgba(194,118,26,.4);border-radius:2px;padding:20px 18px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;color:#EFB257;">03 · VALUES</span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;margin:8px 0 6px;color:#F5EFE0;">A · B · C</h3><p style="font-family:'Newsreader',serif;font-size:13.5px;line-height:1.45;color:#b9c6d1;margin:0;">Impact, savings, cost of inaction.</p></div>
+        <div style="background:linear-gradient(170deg,#0d3552,#082c47);border:1px solid rgba(194,118,26,.4);border-radius:2px;padding:20px 18px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;color:#EFB257;">04 · ATTRIBUTION</span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;margin:8px 0 6px;color:#F5EFE0;">Derived %</h3><p style="font-family:'Newsreader',serif;font-size:13.5px;line-height:1.45;color:#b9c6d1;margin:0;">The ratio, discounted by evidence.</p></div>
+        <div style="background:#F5EFE0;color:#1A1A1A;border-radius:2px;padding:20px 18px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;color:#C2761A;">05 · INDICATORS</span><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;margin:8px 0 6px;">Funder-ready</h3><p style="font-family:'Newsreader',serif;font-size:13.5px;line-height:1.45;color:#5a5048;margin:0;">The exact metrics funders ask for.</p></div>
+      </div>
+      <div style="background:#F5EFE0;color:#1A1A1A;border-radius:3px;padding:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e0d6c0;overflow:hidden;">
+        <div style="background:#F5EFE0;padding:24px;"><div style="font-family:'Playfair Display',serif;font-weight:800;font-size:34px;color:#C2761A;">A</div><h3 style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;margin:8px 0 6px;">Impact Value</h3><p style="font-family:'Newsreader',serif;font-size:14px;line-height:1.5;color:#5a5048;margin:0;">Study formulas applied to your data, quality-weighted across the pool.</p></div>
+        <div style="background:#F5EFE0;padding:24px;"><div style="font-family:'Playfair Display',serif;font-weight:800;font-size:34px;color:#C2761A;">B</div><h3 style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;margin:8px 0 6px;">Government Savings</h3><p style="font-family:'Newsreader',serif;font-size:14px;line-height:1.5;color:#5a5048;margin:0;">Avoided public expenditure the program prevents.</p></div>
+        <div style="background:#F5EFE0;padding:24px;"><div style="font-family:'Playfair Display',serif;font-weight:800;font-size:34px;color:#C2761A;">C</div><h3 style="font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;margin:8px 0 6px;">Cost of Inaction</h3><p style="font-family:'Newsreader',serif;font-size:14px;line-height:1.5;color:#5a5048;margin:0;">The compounding fiscal liability of doing nothing, as a growing annuity.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:44px;"><a href="Nector Evidence Studio.dc.html" style="background:linear-gradient(135deg,#C2761A,#EFB257);color:#1A1A1A;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:15px 30px;border-radius:2px;text-decoration:none;">Try it in the Studio →</a></div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ FOR FOUNDERS ============ -->
+  <sc-if value="{{ isFounders }}" hint-placeholder-val="{{ false }}">
+  <div style="background:radial-gradient(120% 80% at 50% 0%,#0b3a5c,#062B46 60%,#04223a);padding:74px 36px;">
+    <div style="max-width:1080px;margin:0 auto;">
+      <span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.28em;color:#EFB257;text-transform:uppercase;">For founders &amp; program directors</span>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:54px;line-height:1.05;margin:14px 0 18px;color:#F5EFE0;max-width:760px;">You're good at running the program.<br>You're exhausted by reporting it.</h1>
+      <p style="font-family:'Newsreader',serif;font-size:20px;line-height:1.55;color:#cdd8e0;max-width:620px;margin:0 0 48px;">Nector lifts the translation off your desk — raw numbers in, the evidence your funders speak out.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:44px;">
+        <div style="background:#F5EFE0;color:#1A1A1A;border-radius:3px;padding:28px;"><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:22px;margin:0 0 8px;">Report once, speak every language</h3><p style="font-family:'Newsreader',serif;font-size:15px;line-height:1.55;color:#5a5048;margin:0;">One intake produces grant reports, impact metrics, investor dashboards, and compliance outputs.</p></div>
+        <div style="background:#F5EFE0;color:#1A1A1A;border-radius:3px;padding:28px;"><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:22px;margin:0 0 8px;">Defensible by construction</h3><p style="font-family:'Newsreader',serif;font-size:15px;line-height:1.55;color:#5a5048;margin:0;">Every figure traces to a peer-reviewed study and your own data — no invented percentages.</p></div>
+        <div style="background:#F5EFE0;color:#1A1A1A;border-radius:3px;padding:28px;"><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:22px;margin:0 0 8px;">Hours back in your week</h3><p style="font-family:'Newsreader',serif;font-size:15px;line-height:1.55;color:#5a5048;margin:0;">Stop rebuilding the same numbers for every funder in a different format.</p></div>
+        <div style="background:#F5EFE0;color:#1A1A1A;border-radius:3px;padding:28px;"><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:22px;margin:0 0 8px;">Credit you actually earned</h3><p style="font-family:'Newsreader',serif;font-size:15px;line-height:1.55;color:#5a5048;margin:0;">Need-adjusted and validated against the population you serve.</p></div>
+      </div>
+      <a href="#/contact" onClick="{{ goContact }}" style="background:linear-gradient(135deg,#C2761A,#EFB257);color:#1A1A1A;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:15px 30px;border-radius:2px;text-decoration:none;">Request access →</a>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ FOR FUNDERS ============ -->
+  <sc-if value="{{ isFunders }}" hint-placeholder-val="{{ false }}">
+  <div style="background:#F5EFE0;color:#1A1A1A;padding:74px 36px;">
+    <div style="max-width:1080px;margin:0 auto;">
+      <span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.28em;color:#C2761A;text-transform:uppercase;">For funders &amp; investors</span>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:54px;line-height:1.05;margin:14px 0 18px;max-width:780px;">Attribution you can trust — because it's derived.</h1>
+      <p style="font-family:'Newsreader',serif;font-size:20px;line-height:1.55;color:#5a5048;max-width:640px;margin:0 0 46px;">No one typed in the percentage. It emerges from the ratio of evidenced value to the cost of inaction, discounted by the strength of the evidence and validated against the population served.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:44px;">
+        <div style="background:#062B46;color:#F5EFE0;border-radius:3px;padding:30px 26px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#EFB257;">Philanthropy</span><div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;font-family:'Newsreader',serif;font-size:15px;color:#cdd8e0;"><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Cost per outcome</span><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Social Return on Investment</span><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Counterfactual attribution</span><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Evidence grade</span></div></div>
+        <div style="background:#062B46;color:#F5EFE0;border-radius:3px;padding:30px 26px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#EFB257;">Private Capital</span><div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;font-family:'Newsreader',serif;font-size:15px;color:#cdd8e0;"><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Impact multiple of money</span><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Risk-adjusted attribution</span><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Downside: cost of inaction</span><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">95% confidence interval</span></div></div>
+        <div style="background:#062B46;color:#F5EFE0;border-radius:3px;padding:30px 26px;"><span style="font-family:'Hanken Grotesk',sans-serif;font-weight:900;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#EFB257;">Government</span><div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;font-family:'Newsreader',serif;font-size:15px;color:#cdd8e0;"><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Avoided public expenditure</span><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Per-capita savings</span><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Compliance-ready attribution</span><span style="border-top:1px solid rgba(194,118,26,.35);padding-top:10px;">Full audit trail</span></div></div>
+      </div>
+      <a href="Nector Evidence Studio.dc.html" style="border:1px solid #C2761A;color:#7a4a16;font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:14px 28px;border-radius:2px;text-decoration:none;">See a derivation →</a>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ ABOUT ============ -->
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+  <div style="background:#062B46;padding:74px 36px;">
+    <div style="max-width:860px;margin:0 auto;">
+      <span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.28em;color:#EFB257;text-transform:uppercase;">About Nector · The name is the method</span>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:56px;line-height:1.04;margin:14px 0 18px;color:#F5EFE0;">Nectar, given a <span style="font-style:italic;color:#EFB257;">vector</span>.</h1>
+      <p style="font-family:'Newsreader',serif;font-style:italic;font-size:19px;line-height:1.55;color:#9fb2c0;margin:0 0 26px;max-width:680px;"><strong style="font-style:normal;color:#F5EFE0;">Nectar</strong> — the distilled essence, the concentrated value worth extracting. <strong style="font-style:normal;color:#F5EFE0;">Vector</strong> — magnitude and direction. Nector draws the real worth out of messy program data and gives it both: a size, in dollars, and a direction — attribution, pointing credit exactly where the evidence says it belongs.</p>
+      <p style="font-family:'Newsreader',serif;font-size:20px;line-height:1.6;color:#cdd8e0;margin:0 0 18px;">Impact reporting has rested too long on a quiet fiction: someone decides a program offsets a problem, types the number into a deck, and moves on. The figure looks precise. It was invented.</p>
+      <p style="font-family:'Newsreader',serif;font-size:20px;line-height:1.6;color:#cdd8e0;margin:0 0 40px;">Nector replaces the guess with a derivation. We sit between messy program reality and the polished language of capital — absorbing raw data, applying peer-reviewed evidence, and producing attribution that holds up under due diligence. The founder stops being the translator. The platform becomes the translator.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;">
+        <div style="background:linear-gradient(165deg,#0d3552,#06243c);border:1px solid rgba(194,118,26,.5);border-radius:3px;padding:30px 28px;">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span style="font-family:'Playfair Display',serif;font-weight:800;font-style:italic;font-size:30px;color:#EFB257;">Nectar</span><span style="height:1px;flex:1;background:rgba(194,118,26,.4);"></span></div>
+          <p style="font-family:'Newsreader',serif;font-size:16px;line-height:1.55;color:#cdd8e0;margin:0;">The sweetest, most concentrated value — distilled from raw material. Nector extracts the worth buried in program data: the dollar value of impact, the savings created, the cost of doing nothing.</p>
+        </div>
+        <div style="background:linear-gradient(165deg,#0d3552,#06243c);border:1px solid rgba(194,118,26,.5);border-radius:3px;padding:30px 28px;">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span style="font-family:'Playfair Display',serif;font-weight:800;font-style:italic;font-size:30px;color:#EFB257;">Vector</span><span style="height:1px;flex:1;background:rgba(194,118,26,.4);"></span></div>
+          <p style="font-family:'Newsreader',serif;font-size:16px;line-height:1.55;color:#cdd8e0;margin:0;">Magnitude and direction. The formula gives that value a size — in dollars — and a direction — attribution, pointing credit exactly where the evidence supports it. Derived, never assumed.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(194,118,26,.3);border:1px solid rgba(194,118,26,.3);border-radius:3px;overflow:hidden;">
+        <div style="background:#062B46;padding:24px;"><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:#EFB257;margin:0 0 8px;">Derived</h3><p style="font-family:'Newsreader',serif;font-size:14.5px;line-height:1.5;color:#9fb2c0;margin:0;">Attribution is an output of the formula, never a parameter going in.</p></div>
+        <div style="background:#062B46;padding:24px;"><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:#EFB257;margin:0 0 8px;">Evidenced</h3><p style="font-family:'Newsreader',serif;font-size:14.5px;line-height:1.5;color:#9fb2c0;margin:0;">Every figure traces to a peer-reviewed study and your own data.</p></div>
+        <div style="background:#062B46;padding:24px;"><h3 style="font-family:'Playfair Display',serif;font-weight:700;font-size:19px;color:#EFB257;margin:0 0 8px;">Validated</h3><p style="font-family:'Newsreader',serif;font-size:14.5px;line-height:1.5;color:#9fb2c0;margin:0;">Weighed against the socioeconomic reality of the population served.</p></div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ CONTACT ============ -->
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <div style="background:radial-gradient(120% 80% at 50% 0%,#0b3a5c,#062B46 60%,#04223a);padding:74px 36px;min-height:70vh;">
+    <div style="max-width:620px;margin:0 auto;">
+      <span style="font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.28em;color:#EFB257;text-transform:uppercase;">Request access</span>
+      <h1 style="font-family:'Playfair Display',serif;font-weight:800;font-size:48px;line-height:1.05;margin:14px 0 14px;color:#F5EFE0;">Hand us your raw data.</h1>
+      <p style="font-family:'Newsreader',serif;font-size:19px;line-height:1.55;color:#9fb2c0;margin:0 0 36px;">Get back the evidence your funders already speak. Tell us about your program and we'll be in touch.</p>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F5EFE0;color:#1A1A1A;border-radius:3px;padding:40px;text-align:center;"><div style="font-family:'Playfair Display',serif;font-weight:800;font-size:30px;color:#7a4a16;margin-bottom:8px;">Thank you.</div><p style="font-family:'Newsreader',serif;font-size:17px;color:#5a5048;margin:0;">We've received your request and will reach out shortly.</p></div>
+      </sc-if>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <input class="nec-fld" placeholder="Name" value="{{ fName }}" onInput="{{ setName }}">
+          <input class="nec-fld" placeholder="Organization" value="{{ fOrg }}" onInput="{{ setOrg }}">
+          <input class="nec-fld" placeholder="Role" value="{{ fRole }}" onInput="{{ setRole }}">
+          <input class="nec-fld" placeholder="Email" value="{{ fEmail }}" onInput="{{ setEmail }}">
+          <button onClick="{{ submit }}" style="background:linear-gradient(135deg,#C2761A,#EFB257);color:#1A1A1A;border:none;font-family:'Hanken Grotesk',sans-serif;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:15px;border-radius:2px;cursor:pointer;margin-top:6px;">Request access</button>
+          <p style="font-family:'Newsreader',serif;font-style:italic;font-size:13px;color:#7d93a3;margin:4px 0 0;text-align:center;">Or email <span style="color:#EFB257;">hello@nector.io</span></p>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ===== FOOTER ===== -->
+  <div style="background:#04223a;border-top:1px solid rgba(194,118,26,.4);padding:48px 36px 30px;">
+    <div style="max-width:1180px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:30px;">
+        <div style="max-width:300px;">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px;"><svg viewBox="0 0 120 120" width="22" height="22"><rect x="14" y="14" width="20" height="92" fill="#F5EFE0"/><rect x="86" y="14" width="20" height="92" fill="#F5EFE0"/><polygon points="14,14 34,14 106,106 86,106" fill="#EFB257"/><polygon points="58,46 66,46 66,74 58,74" fill="#04223a"/></svg><span style="font-family:'Playfair Display',serif;font-weight:700;font-size:18px;color:#F5EFE0;">Nector</span></div>
+          <p style="font-family:'Newsreader',serif;font-size:14px;color:#7d93a3;line-height:1.5;margin:0;">Impact Valuation Intelligence. Attribution derived, not assumed.</p>
+        </div>
+        <div style="display:flex;gap:50px;font-family:'Hanken Grotesk',sans-serif;font-size:13px;">
+          <div style="display:flex;flex-direction:column;gap:9px;"><span style="font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#EFB257;margin-bottom:3px;">Product</span><a href="#/how-it-works" onClick="{{ goHow }}" style="color:#cdd8e0;text-decoration:none;">How It Works</a><a href="Nector Evidence Studio.dc.html" style="color:#cdd8e0;text-decoration:none;">The Studio</a><a href="Nector Formula.dc.html" style="color:#cdd8e0;text-decoration:none;">The Formula</a></div>
+          <div style="display:flex;flex-direction:column;gap:9px;"><span style="font-weight:800;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#EFB257;margin-bottom:3px;">Company</span><a href="#/about" onClick="{{ goAbout }}" style="color:#cdd8e0;text-decoration:none;">About</a><a href="#/contact" onClick="{{ goContact }}" style="color:#cdd8e0;text-decoration:none;">Contact</a></div>
+        </div>
+      </div>
+      <div style="height:1px;background:rgba(194,118,26,.25);margin:30px 0 16px;"></div>
+      <p style="font-family:'Hanken Grotesk',sans-serif;font-size:10.5px;letter-spacing:.06em;color:#5a6b78;margin:0;">© 2026 Nector · Impact Valuation Intelligence</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { route: 'home', name: '', org: '', role: '', email: '', sent: false };
+
+  ROUTES = [
+    { id: 'home', label: 'Home', href: '#/' },
+    { id: 'how-it-works', label: 'How It Works', href: '#/how-it-works' },
+    { id: 'founders', label: 'For Founders', href: '#/founders' },
+    { id: 'funders', label: 'For Funders', href: '#/funders' },
+    { id: 'about', label: 'About', href: '#/about' },
+    { id: 'contact', label: 'Contact', href: '#/contact' }
+  ];
+
+  componentDidMount() {
+    this._onHash = () => this.syncFromHash();
+    window.addEventListener('hashchange', this._onHash);
+    this.syncFromHash();
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this._onHash); }
+
+  syncFromHash() {
+    const h = (window.location.hash || '').replace(/^#\/?/, '');
+    const id = h === '' ? 'home' : h;
+    const valid = this.ROUTES.some((r) => r.id === id) ? id : 'home';
+    if (valid !== this.state.route) this.setState({ route: valid, sent: false });
+  }
+
+  go(id) { return (e) => { if (e) e.preventDefault(); window.location.hash = id === 'home' ? '/' : '/' + id; this.setState({ route: id }); try { window.scrollTo(0, 0); } catch (x) {} }; }
+  set(k) { return (e) => this.setState({ [k]: e.target.value }); }
+  submit = () => { this.setState({ sent: true }); };
+
+  renderVals() {
+    const r = this.state.route;
+    const nav = this.ROUTES.map((x) => ({ label: x.label, href: x.href, go: this.go(x.id), color: r === x.id ? '#EFB257' : '#cdd8e0', underline: r === x.id ? '#C2761A' : 'transparent' }));
+    return {
+      nav,
+      goHome: this.go('home'), goHow: this.go('how-it-works'), goFounders: this.go('founders'), goFunders: this.go('funders'), goAbout: this.go('about'), goContact: this.go('contact'),
+      isHome: r === 'home', isHow: r === 'how-it-works', isFounders: r === 'founders', isFunders: r === 'funders', isAbout: r === 'about', isContact: r === 'contact',
+      sent: this.state.sent, notSent: !this.state.sent,
+      fName: this.state.name, fOrg: this.state.org, fRole: this.state.role, fEmail: this.state.email,
+      setName: this.set('name'), setOrg: this.set('org'), setRole: this.set('role'), setEmail: this.set('email'),
+      submit: this.submit
+    };
+  }
+}
+</script>
+</body>
+</html>
