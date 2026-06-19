@@ -1,0 +1,15 @@
+{
+  "name": "Nector — Impact Valuation Intelligence",
+  "short_name": "Nector",
+  "description": "Attribution derived, not assumed. Track your impact portfolio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#062B46",
+  "theme_color": "#062B46",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
