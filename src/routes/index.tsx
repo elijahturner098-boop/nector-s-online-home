@@ -21,7 +21,6 @@ function Index() {
       <Hero />
       <Ticker />
       <BurdenTransfer />
-      <Formula />
       <Audiences />
     </>
   );
@@ -63,32 +62,31 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <FormulaCard />
+        <ProofCard />
       </div>
     </section>
   );
 }
 
-function FormulaCard() {
+function ProofCard() {
   return (
-    <div className="bg-gradient-panel flex aspect-[4/5] flex-col items-center justify-center gap-6 rounded-sm border border-border p-8 text-center">
-      <span className="eyebrow">The derivation</span>
-      <div className="flex flex-wrap items-center justify-center gap-4 font-display text-cream">
-        <span className="text-[28px] italic text-gold">Attribution&nbsp;%</span>
-        <span className="text-3xl text-mist">=</span>
-        <span className="inline-flex flex-col items-center">
-          <span className="border-b-2 border-mist pb-1.5 text-[22px] italic text-mist">1</span>
-          <span className="pt-1.5 text-[26px] italic text-gold">y</span>
-        </span>
-        <span className="text-3xl text-mist">×</span>
-        <span className="inline-flex flex-col items-center">
-          <span className="border-b-2 border-gold px-4 pb-2 text-3xl">A&nbsp;+&nbsp;B</span>
-          <span className="pt-2 text-3xl">C</span>
-        </span>
+    <div className="bg-gradient-panel flex aspect-[4/5] flex-col justify-between gap-6 rounded-sm border border-border p-9">
+      <span className="eyebrow">From the masthead</span>
+      <div className="flex flex-col gap-5">
+        <p className="m-0 font-display text-[26px] font-semibold italic leading-[1.18] text-cream sm:text-[30px]">
+          &ldquo;Attribution derived,<br/>not assumed.&rdquo;
+        </p>
+        <div className="h-px w-16 bg-copper" />
+        <p className="m-0 font-serif text-[15.5px] leading-[1.55] text-mist">
+          Hand us your raw program data. We return the indicators philanthropy, private capital,
+          and government already speak — evidence-weighted, source-cited, audit-ready.
+        </p>
       </div>
-      <p className="m-0 max-w-[260px] font-serif text-sm italic text-mist">
-        Evidence-weighted ratio of value created to the cost of doing nothing.
-      </p>
+      <div className="grid grid-cols-3 gap-3 border-t border-[rgba(194,118,26,0.3)] pt-5 font-sans text-[10px] font-bold uppercase tracking-[0.14em] text-gold">
+        <span>Philanthropy</span>
+        <span>Private Capital</span>
+        <span>Government</span>
+      </div>
     </div>
   );
 }
@@ -134,45 +132,6 @@ function BurdenTransfer() {
           metrics, investor dashboards, and compliance outputs. Nector absorbs the raw data and
           produces the indicators philanthropy, private capital, and government actually ask for.
         </p>
-      </div>
-    </section>
-  );
-}
-
-function Formula() {
-  return (
-    <section className="bg-navy px-9 py-[78px]">
-      <div className="mx-auto grid max-w-[1180px] items-center gap-[50px] md:grid-cols-[0.85fr_1.15fr]">
-        <div>
-          <span className="eyebrow">The formula</span>
-          <h2 className="m-0 mb-4 mt-3.5 font-display text-[32px] font-bold leading-tight text-cream sm:text-[40px]">
-            Attribution, derived.
-          </h2>
-          <p className="m-0 mb-6 font-serif text-lg leading-relaxed text-mist">
-            Every other tool asks you to decide the attribution percentage. Nector computes it from
-            the ratio of evidenced value to the cost of inaction, discounted by the strength of the
-            evidence.
-          </p>
-          <Link
-            to="/how-it-works"
-            className="inline-block border-b border-copper pb-1 font-sans text-[12.5px] font-bold uppercase tracking-[0.1em] text-gold no-underline"
-          >
-            See the method →
-          </Link>
-        </div>
-        <div className="bg-gradient-panel flex flex-wrap items-center justify-center gap-6 rounded-sm border border-border p-11 font-display text-cream">
-          <span className="text-[28px] italic text-gold">Attribution&nbsp;%</span>
-          <span className="text-[34px]">=</span>
-          <span className="inline-flex flex-col items-center">
-            <span className="border-b-2 border-mist pb-2 text-[22px] italic text-mist">1</span>
-            <span className="pt-2 text-[26px] italic text-gold">y</span>
-          </span>
-          <span className="text-3xl text-mist">×</span>
-          <span className="inline-flex flex-col items-center">
-            <span className="border-b-2 border-gold px-4 pb-2.5 text-3xl">A&nbsp;+&nbsp;B</span>
-            <span className="pt-2.5 text-3xl">C</span>
-          </span>
-        </div>
       </div>
     </section>
   );
