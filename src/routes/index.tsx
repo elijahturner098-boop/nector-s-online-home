@@ -71,7 +71,6 @@ function Hero() {
 function ProofCard() {
   return (
     <div className="bg-gradient-panel flex aspect-[4/5] flex-col justify-between gap-6 rounded-sm border border-border p-9">
-      <span className="eyebrow">From the masthead</span>
       <div className="flex flex-col gap-5">
         <p className="m-0 font-display text-[26px] font-semibold italic leading-[1.18] text-cream sm:text-[30px]">
           &ldquo;Attribution derived,<br/>not assumed.&rdquo;
