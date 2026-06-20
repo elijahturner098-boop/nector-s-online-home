@@ -16,16 +16,16 @@ export const Route = createFileRoute("/how-it-works")({
 
 const stages = [
   { n: "01", k: "Intake", title: "Raw data", body: "Participants, geography, duration, spend.", dark: false },
-  { n: "02", k: "Composites", title: "Studies applied", body: "Peer-reviewed formulas, quality-weighted.", dark: false },
-  { n: "03", k: "Values", title: "A · B · C", body: "Impact, savings, cost of inaction.", dark: true },
-  { n: "04", k: "Attribution", title: "Derived %", body: "The ratio, discounted by evidence.", dark: true },
+  { n: "02", k: "Composites", title: "Studies applied", body: "Peer-reviewed evidence, quality-weighted across the pool.", dark: false },
+  { n: "03", k: "Valuation", title: "Value modelled", body: "Outcomes, savings, and the cost of inaction translated into capital language.", dark: true },
+  { n: "04", k: "Attribution", title: "Derived, not declared", body: "Discounted by the strength of the underlying evidence — no guessed percentages.", dark: true },
   { n: "05", k: "Indicators", title: "Funder-ready", body: "The exact metrics funders ask for.", dark: false },
 ];
 
-const abc = [
-  { letter: "A", title: "Impact Value", body: "Study formulas applied to your data, quality-weighted across the pool." },
-  { letter: "B", title: "Government Savings", body: "Avoided public expenditure the program prevents." },
-  { letter: "C", title: "Cost of Inaction", body: "The compounding fiscal liability of doing nothing, as a growing annuity." },
+const pillars = [
+  { tag: "Editorial", title: "Source-cited", body: "Every indicator carries its provenance — the study, the method, the date." },
+  { tag: "Honest", title: "Uncertainty priced in", body: "The evidence discount is a feature. We never imply certainty we lack." },
+  { tag: "Operational", title: "Audit-ready", body: "Outputs land in the language philanthropy, capital, and government already use." },
 ];
 
 function HowItWorks() {
@@ -69,10 +69,12 @@ function HowItWorks() {
         </div>
 
         <div className="mt-11 grid gap-px overflow-hidden rounded-sm bg-[#e0d6c0] md:grid-cols-3">
-          {abc.map((c) => (
-            <div key={c.letter} className="bg-cream p-6 text-ink">
-              <div className="font-display text-[34px] font-extrabold text-copper">{c.letter}</div>
-              <h3 className="m-0 mb-1.5 mt-2 font-sans text-[15px] font-extrabold uppercase">
+          {pillars.map((c) => (
+            <div key={c.tag} className="bg-cream p-6 text-ink">
+              <span className="font-sans text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-copper">
+                {c.tag}
+              </span>
+              <h3 className="m-0 mb-1.5 mt-2 font-display text-[21px] font-bold">
                 {c.title}
               </h3>
               <p className="m-0 font-serif text-sm leading-[1.5] text-[#5a5048]">{c.body}</p>

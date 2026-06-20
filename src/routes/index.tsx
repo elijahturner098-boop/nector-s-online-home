@@ -97,7 +97,7 @@ function Ticker() {
     "·",
     "The founder stops being the translator",
     "·",
-    "Impact ＋ Savings ÷ Cost of Inaction",
+    "Editorial, exact, quietly confident",
     "·",
     "Evidence-Weighted",
     "·",

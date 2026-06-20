@@ -68,7 +68,7 @@ function Contact() {
               Request access
             </button>
             <p className="m-0 mt-1 text-center font-serif text-[13px] italic text-[#7d93a3]">
-              Or email <span className="text-gold">hello@nector.io</span>
+              We'll respond from the Nector desk within two business days.
             </p>
           </form>
         )}
