@@ -6,7 +6,7 @@ export const Route = createFileRoute("/funders")({
       { title: "For Funders — Nector" },
       { name: "description", content: "Attribution you can trust — because it's derived. Not typed in." },
       { property: "og:title", content: "For Funders — Nector" },
-      { property: "og:description", content: "Attribution emerges from the formula, validated against the population served." },
+      { property: "og:description", content: "Attribution emerges from the evidence, validated against the population served." },
       { property: "og:url", content: "/funders" },
     ],
     links: [{ rel: "canonical", href: "/funders" }],

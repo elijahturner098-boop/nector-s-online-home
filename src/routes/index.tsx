@@ -5,7 +5,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Nector — Impact Valuation Intelligence" },
-      { name: "description", content: "Raw program data in. Investor-ready attribution out. Nector derives attribution from the formula — never a number you guessed." },
+      { name: "description", content: "Raw program data in. Investor-ready attribution out. Nector derives the evidence your funders already speak." },
       { property: "og:title", content: "Nector — Impact Valuation Intelligence" },
       { property: "og:description", content: "Raw program data in. Investor-ready attribution out." },
       { property: "og:url", content: "/" },
@@ -45,7 +45,7 @@ function Hero() {
           </h1>
           <p className="m-0 mb-8 max-w-[520px] font-serif text-lg leading-relaxed text-fog sm:text-xl">
             Nector turns raw program data into the impact evidence your funders already speak.
-            Attribution is <em>derived</em> by the formula — never a number you guessed and typed in.
+            Attribution is <em>derived</em> from your evidence — never a number you guessed and typed in.
           </p>
           <div className="flex flex-wrap gap-3.5">
             <Link

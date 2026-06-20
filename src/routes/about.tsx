@@ -49,7 +49,7 @@ function About() {
         <div className="mb-5 grid gap-5 md:grid-cols-2">
           {[
             { word: "Nectar", body: "The sweetest, most concentrated value — distilled from raw material. Nector extracts the worth buried in program data: the dollar value of impact, the savings created, the cost of doing nothing." },
-            { word: "Vector", body: "Magnitude and direction. The formula gives that value a size — in dollars — and a direction — attribution, pointing credit exactly where the evidence supports it. Derived, never assumed." },
+            { word: "Vector", body: "Magnitude and direction. Our method gives that value a size — in dollars — and a direction — attribution, pointing credit exactly where the evidence supports it. Derived, never assumed." },
           ].map((c) => (
             <div key={c.word} className="bg-gradient-panel rounded-sm border border-border p-7">
               <div className="mb-2.5 flex items-center gap-2.5">
@@ -63,7 +63,7 @@ function About() {
 
         <div className="grid gap-px overflow-hidden rounded-sm border border-border bg-[rgba(194,118,26,0.3)] md:grid-cols-3">
           {[
-            { k: "Derived", v: "Attribution is an output of the formula, never a parameter going in." },
+            { k: "Derived", v: "Attribution is an output of our method, never a parameter going in." },
             { k: "Evidenced", v: "Every figure traces to a peer-reviewed study and your own data." },
             { k: "Validated", v: "Weighed against the socioeconomic reality of the population served." },
           ].map((p) => (
