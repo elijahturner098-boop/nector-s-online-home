@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -17,7 +19,8 @@ export const Route = createFileRoute("/contact")({
 
 function Contact() {
   const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ name: "", org: "", role: "", email: "" });
+  const [submitting, setSubmitting] = useState(false);
+  const [form, setForm] = useState({ name: "", org: "", role: "", email: "", message: "" });
 
   const field = (k: keyof typeof form, placeholder: string) => (
     <input
@@ -52,8 +55,23 @@ function Contact() {
         ) : (
           <form
             className="flex flex-col gap-4"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
+              if (submitting) return;
+              setSubmitting(true);
+              const { error } = await supabase.from("contact_requests").insert({
+                name: form.name.trim(),
+                organization: form.org.trim() || null,
+                role: form.role.trim() || null,
+                email: form.email.trim(),
+                message: form.message.trim() || null,
+                source: "website",
+              });
+              setSubmitting(false);
+              if (error) {
+                toast.error("Something went wrong. Please try again.");
+                return;
+              }
               setSent(true);
             }}
           >
@@ -61,11 +79,19 @@ function Contact() {
             {field("org", "Organization")}
             {field("role", "Role")}
             {field("email", "Email")}
+            <textarea
+              placeholder="Tell us about your program (optional)"
+              value={form.message}
+              onChange={(e) => setForm({ ...form, message: e.target.value })}
+              rows={4}
+              className="w-full rounded-sm border border-[#d8cba8] bg-white px-3.5 py-3 font-serif text-base text-ink outline-none focus:border-copper"
+            />
             <button
               type="submit"
-              className="bg-gradient-copper mt-1.5 cursor-pointer rounded-sm border-none px-6 py-4 font-sans text-[13px] font-extrabold uppercase tracking-[0.1em] text-ink"
+              disabled={submitting}
+              className="bg-gradient-copper mt-1.5 cursor-pointer rounded-sm border-none px-6 py-4 font-sans text-[13px] font-extrabold uppercase tracking-[0.1em] text-ink disabled:opacity-60"
             >
-              Request access
+              {submitting ? "Sending…" : "Request access"}
             </button>
             <p className="m-0 mt-1 text-center font-serif text-[13px] italic text-[#7d93a3]">
               We'll respond from the Nector desk within two business days.
