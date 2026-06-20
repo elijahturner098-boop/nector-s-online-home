@@ -15,7 +15,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { Plus, Trash2, LogOut } from "lucide-react";
+import { Plus, Trash2, LogOut, Mail } from "lucide-react";
 
 type Program = {
   id: string;
@@ -26,6 +26,18 @@ type Program = {
   impact_score: number | null;
   status: string;
   notes: string | null;
+  created_at: string;
+};
+
+type ContactRequest = {
+  id: string;
+  name: string;
+  organization: string | null;
+  role: string | null;
+  email: string;
+  message: string | null;
+  status: string;
+  source: string;
   created_at: string;
 };
 
@@ -64,6 +76,26 @@ function Dashboard() {
       if (error) throw error;
       return (data ?? []) as Program[];
     },
+  });
+
+  const { data: requests = [], isLoading: loadingRequests } = useQuery({
+    queryKey: ["contact_requests"],
+    queryFn: async (): Promise<ContactRequest[]> => {
+      const { data, error } = await supabase
+        .from("contact_requests")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as ContactRequest[];
+    },
+  });
+
+  const setRequestStatus = useMutation({
+    mutationFn: async ({ id, status }: { id: string; status: string }) => {
+      const { error } = await supabase.from("contact_requests").update({ status }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["contact_requests"] }),
   });
 
   const stats = useMemo(() => {
@@ -178,6 +210,63 @@ function Dashboard() {
                 ))}
               </tbody>
             </table>
+          </div>
+        )}
+      </section>
+
+      <section className="mt-12">
+        <div className="flex items-center gap-3">
+          <Mail className="h-5 w-5 text-[var(--gold)]" />
+          <h2 className="font-display text-2xl text-cream">Incoming requests</h2>
+          {requests.filter((r) => r.status === "new").length > 0 && (
+            <span className="rounded-sm bg-[var(--copper)] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">
+              {requests.filter((r) => r.status === "new").length} new
+            </span>
+          )}
+        </div>
+        {loadingRequests ? (
+          <p className="mt-6 text-[var(--mist)]">Loading…</p>
+        ) : requests.length === 0 ? (
+          <div className="mt-6 rounded border border-dashed border-[var(--mist)]/25 p-10 text-center">
+            <p className="font-serif text-[var(--mist)]">No requests yet. Submissions from the website's contact form will appear here.</p>
+          </div>
+        ) : (
+          <div className="mt-5 space-y-3">
+            {requests.map((r) => (
+              <div key={r.id} className="rounded border border-[var(--mist)]/15 bg-[rgba(255,255,255,0.02)] p-5">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-display text-lg text-cream">{r.name}</span>
+                      {r.status === "new" && (
+                        <span className="rounded-sm bg-[rgba(239,178,87,0.18)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--gold)]">New</span>
+                      )}
+                    </div>
+                    <a href={`mailto:${r.email}`} className="font-sans text-sm text-[var(--gold)] hover:underline">{r.email}</a>
+                    <p className="mt-0.5 font-serif text-sm text-[var(--mist)]">
+                      {[r.role, r.organization].filter(Boolean).join(" · ") || "—"}
+                    </p>
+                  </div>
+                  <div className="flex flex-col items-end gap-2">
+                    <span className="text-xs text-[var(--fog)]">{new Date(r.created_at).toLocaleString()}</span>
+                    <select
+                      value={r.status}
+                      onChange={(e) => setRequestStatus.mutate({ id: r.id, status: e.target.value })}
+                      className="rounded-sm border border-[var(--mist)]/25 bg-navy px-2 py-1 text-xs text-cream"
+                    >
+                      <option value="new">New</option>
+                      <option value="contacted">Contacted</option>
+                      <option value="archived">Archived</option>
+                    </select>
+                  </div>
+                </div>
+                {r.message && (
+                  <p className="mt-3 whitespace-pre-wrap border-t border-[var(--mist)]/10 pt-3 font-serif text-sm text-[var(--mist)]">
+                    {r.message}
+                  </p>
+                )}
+              </div>
+            ))}
           </div>
         )}
       </section>
