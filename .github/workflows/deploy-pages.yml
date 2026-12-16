@@ -17,12 +17,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      # "/" once nectorimpact.com points here. Set the repository variable
-      # BASE_PATH to "/nector-s-online-home/" to build for the github.io preview.
-      BASE_PATH: ${{ vars.BASE_PATH || '/' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Choose base path
+        # With public/CNAME (custom domain) the site lives at "/".
+        # Without it, it lives at the github.io preview address under /<repo>/.
+        run: |
+          if [ -f public/CNAME ]; then echo "BASE_PATH=/" >> "$GITHUB_ENV"
+          else echo "BASE_PATH=/${{ github.event.repository.name }}/" >> "$GITHUB_ENV"; fi
       - uses: oven-sh/setup-bun@v2
       - name: Install dependencies
         run: bun install --frozen-lockfile
