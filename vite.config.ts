@@ -6,10 +6,27 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Static hosting (GitHub Pages): no server runtime, so the site is built as
+// prerendered HTML pages plus a single-page-app shell for the signed-in area.
+// BASE_PATH lets the same build serve from a sub-folder (the github.io preview
+// at /nector-s-online-home/) or from the root of nectorimpact.com ("/").
+const base = process.env.BASE_PATH ?? "/";
+
 export default defineConfig({
+  nitro: false,
+  vite: { base },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
+    spa: { enabled: true },
+    prerender: { enabled: true, crawlLinks: true },
+    pages: [
+      { path: "/" },
+      { path: "/about" },
+      { path: "/how-it-works" },
+      { path: "/funders" },
+      { path: "/founders" },
+      { path: "/contact" },
+    ],
   },
 });
