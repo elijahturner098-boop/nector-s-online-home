@@ -14,7 +14,8 @@ const base = process.env.BASE_PATH ?? "/";
 
 export default defineConfig({
   nitro: false,
-  vite: { base },
+  // Prerendering runs a local preview server; bind it to IPv4 so it works on any build machine.
+  vite: { base, preview: { host: "127.0.0.1" } },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     server: { entry: "server" },
